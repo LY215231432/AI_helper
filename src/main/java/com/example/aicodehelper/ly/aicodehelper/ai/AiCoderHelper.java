@@ -1,0 +1,44 @@
+package com.example.aicodehelper.ly.aicodehelper.ai;
+import dev.langchain4j.data.message.AiMessage;
+import dev.langchain4j.data.message.SystemMessage;
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.response.ChatResponse;
+import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+@Service
+@Slf4j
+
+
+public class AiCoderHelper {
+
+    @Resource
+    private ChatModel myQwenChatModel;
+
+    private static final String SYSTEM_MESSAGE= """
+            你是编程助手的小助手，帮助用户理解编程学习和求职测试相关问题，并给出建议，重点关注四个方向：
+            1.规划清晰的编程学习路线
+            2，提供项目学习建议
+            3，给出程序员求职全流程指南（比如简历优化，投递技巧）
+            4.分享高频面试题，助力用户学习与求职；
+            """;
+
+    public String chat(String message){
+        SystemMessage systemMessage= SystemMessage.from(SYSTEM_MESSAGE);
+
+        UserMessage userMessage = UserMessage.from(message);
+        myQwenChatModel.chat(userMessage);
+        ChatResponse chatResponse = myQwenChatModel.chat(systemMessage,userMessage);
+        AiMessage aiMessage=chatResponse.aiMessage();
+        log.info("AI 输出:{}", aiMessage.toString());
+        return aiMessage.text();
+    }
+    public String chatWithMessage(UserMessage userMessage){
+        ChatResponse chatResponse = myQwenChatModel.chat(userMessage);
+        AiMessage aiMessage=chatResponse.aiMessage();
+        log.info("AI 输出:{}", aiMessage.toString());
+        return aiMessage.text();
+    }
+
+}

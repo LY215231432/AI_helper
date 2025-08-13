@@ -1,0 +1,50 @@
+package com.example.aicodehelper.ly.aicodehelper.ai;
+
+import dev.langchain4j.service.Result;
+import jakarta.annotation.Resource;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.stereotype.Service;
+
+import static org.junit.jupiter.api.Assertions.*;
+@SpringBootTest
+class AiCodeHelperServiceTest {
+    @Resource
+    private AiCodeHelperService aiCodeHelperService;
+    @Test
+    void chat() {
+        String result=aiCodeHelperService.chat("你好,我是ly");
+        System.out.println(result);
+    }
+    @Test
+    void chatWithMemory() {
+        String result=aiCodeHelperService.chat("你好,我是ly");
+        System.out.println(result);
+        result=aiCodeHelperService.chat("你好,我是谁来着");
+        System.out.println(result);
+    }
+
+    @Test
+    void chatForReport() {
+        String userMessage = "你好，我是程序员刘源，学编程两年半，请帮我制定学习计划";
+        AiCodeHelperService.Report report = aiCodeHelperService.chatForReport(userMessage);
+        System.out.println(report);
+    }
+    @Test
+    void chatWithRag() {
+        Result<String> result = aiCodeHelperService.chatWithRage("你好，我是程序员刘源，怎么学习Java");
+        System.out.println(result.sources());
+        System.out.println(result.content());
+    }
+    @Test
+    void chatWithTools() {
+        String result=aiCodeHelperService.chat("有哪些常见的计算机网络面试题");
+        System.out.println(result);
+
+    }
+    @Test
+    void chatWithUserGuidedrail() {
+        String result =aiCodeHelperService.chat("the game");
+        System.out.println(result);
+    }
+}
